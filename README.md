@@ -1,0 +1,57 @@
+# Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba
+
+Hyperspectral image classification.
+
+## Files
+| File | Purpose |
+|---|---|
+| `cross_gated_ss_mamba.ipynb` | Data loading, model, training, evaluation |
+| `albedo_recovery.py` | Retinex-style albedo recovery |
+
+## Setup
+```bash
+pip install numpy scipy torch scikit-learn matplotlib jupyter
+# Optional, CUDA only: faster Mamba
+pip install mamba-ssm causal-conv1d
+```
+Without `mamba_ssm`, the notebook uses a plain PyTorch Mamba-style block (much slower).
+
+## Data
+Place these beside the notebook, or edit the paths and keys in section 1:
+- `Indian_pines_corrected.mat` (key `indian_pines_corrected`, H × W × Bands)
+- `Indian_pines_gt.mat` (key `indian_pines_gt`, H × W, 0 = unlabeled)
+
+## Run
+```bash
+jupyter notebook cross_gated_ss_mamba.ipynb
+```
+Run all cells in order.
+
+## Pipeline
+1. Albedo recovery, then per-band standardization
+2. Dual branch embedding (1×1 spectral + 3×3 depthwise spatial) → H_de
+3. Spectral Mamba → H_spe; Spatial Mamba → H_spa
+4. Cross-gated fusion → H_fus = gated H_spa + gated H_spe + H_de
+5. 1×1 segmentation head
+
+## Default settings
+| Setting | Value |
+|---|---|
+| Split per class (train / val / test) | about 10% / 10% / 80% |
+| Embedding size / channel groups | 64 / 8 |
+| Crop / batch | 32 / 8 |
+| Epochs / steps per epoch | 50 / 20 |
+| Optimizer | AdamW, lr 1e-3, weight decay 1e-2 |
+| Seed | 42 |
+
+## Outputs
+- `best_model.pt`: weights with the best validation OA
+- `classification_map.png`: ground truth and prediction on labeled pixels
+- Test OA, AA, Kappa and per-class report (printed)
+
+## Notes and limitations
+- The albedo method is an assumption, since the architecture diagram does not specify one.
+- A 1×1 convolution follows the depthwise convolution to match the embedding size.
+- The random pixel split lets training context overlap test pixels, so accuracy is likely optimistic. Also report a spatially disjoint split.
+- The spectral Mamba sequence is over groups of learned channels, not ordered wavelengths.
+- Tested only on a small synthetic cube with shortened training and the fallback block. No real-data results yet.
