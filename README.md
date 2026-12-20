@@ -21,7 +21,8 @@ Without `mamba_ssm`, the notebook uses a plain PyTorch Mamba-style block (much s
 Place these beside the notebook, or edit the paths and keys in section 1:
 - `Indian_pines_corrected.mat` (key `indian_pines_corrected`, H × W × Bands)
 - `Indian_pines_gt.mat` (key `indian_pines_gt`, H × W, 0 = unlabeled)
-
+## Usage Instructions
+To use the proposed AlbedoMamba framework, first clone or download this GitHub repository and install the required Python dependencies using pip install -r requirements.txt. Download the required hyperspectral datasets (Indian Pines, Pavia University, or Salinas) and place the dataset files in the specified data directory. Open cross_gated_ss_mamba.ipynb using Jupyter Notebook or JupyterLab, configure the dataset paths and training parameters as required, and execute all cells sequentially. The notebook performs data preprocessing, albedo recovery, spectral-spatial feature extraction, Mamba-based feature learning, cross-gated feature fusion, model training, and classification. Finally, evaluate the classification performance using Overall Accuracy (OA), Average Accuracy (AA), and Kappa coefficient, and visualize the generated classification maps. 
 ## Run
 ```bash
 jupyter notebook cross_gated_ss_mamba.ipynb
@@ -57,4 +58,4 @@ Run all cells in order.
 - The spectral Mamba sequence is over groups of learned channels, not ordered wavelengths.
 - Tested only on a small synthetic cube with shortened training and the fallback block. No real-data results yet.
 ## Citation for Albedo recovery module
--Kun Zhan, Haibo Wang, Yuange Xie, et al. "Albedo recovery for hyperspectral image classification," Journal of Electronic Imaging 26(4), 043010 (26 Jul 2017) https://doi.org/10.1117/1.JEI.26.4.043010
+Kun Zhan, Haibo Wang, Yuange Xie, et al. "Albedo recovery for hyperspectral image classification," Journal of Electronic Imaging 26(4), 043010 (26 Jul 2017) https://doi.org/10.1117/1.JEI.26.4.043010
