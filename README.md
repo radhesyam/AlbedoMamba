@@ -57,5 +57,7 @@ Run all cells in order.
 - The random pixel split lets training context overlap test pixels, so accuracy is likely optimistic. Also report a spatially disjoint split.
 - The spectral Mamba sequence is over groups of learned channels, not ordered wavelengths.
 - Tested only on a small synthetic cube with shortened training and the fallback block. No real-data results yet.
+### Proposed AlbedoMamba Architecture
+![AlbedoMamba Architecture](images/architecture.png)
 ## Citation for Albedo recovery module
 Kun Zhan, Haibo Wang, Yuange Xie, et al. "Albedo recovery for hyperspectral image classification," Journal of Electronic Imaging 26(4), 043010 (26 Jul 2017) https://doi.org/10.1117/1.JEI.26.4.043010
