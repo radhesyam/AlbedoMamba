@@ -1,3 +1,4 @@
+# AlbedoMamba: Albedo Recovery Guided Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba for Hyperspectral Remote Sensing Image Classification
 # Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba
 
 Hyperspectral image classification.
@@ -16,7 +17,7 @@ pip install mamba-ssm causal-conv1d
 ```
 Without `mamba_ssm`, the notebook uses a plain PyTorch Mamba-style block (much slower).
 
-## Data
+## Dataset Information
 Place these beside the notebook, or edit the paths and keys in section 1:
 - `Indian_pines_corrected.mat` (key `indian_pines_corrected`, H × W × Bands)
 - `Indian_pines_gt.mat` (key `indian_pines_gt`, H × W, 0 = unlabeled)
@@ -55,3 +56,5 @@ Run all cells in order.
 - The random pixel split lets training context overlap test pixels, so accuracy is likely optimistic. Also report a spatially disjoint split.
 - The spectral Mamba sequence is over groups of learned channels, not ordered wavelengths.
 - Tested only on a small synthetic cube with shortened training and the fallback block. No real-data results yet.
+## Citation for Albedo recovery module
+-Kun Zhan, Haibo Wang, Yuange Xie, et al. "Albedo recovery for hyperspectral image classification," Journal of Electronic Imaging 26(4), 043010 (26 Jul 2017) https://doi.org/10.1117/1.JEI.26.4.043010
