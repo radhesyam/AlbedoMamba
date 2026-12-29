@@ -1,8 +1,17 @@
-# AlbedoMamba: Albedo Recovery Guided Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba for Hyperspectral Remote Sensing Image Classification
+# Name of the project AlbedoMamba: Albedo Recovery Guided Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba for Hyperspectral Remote Sensing Image Classification
 # Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba
+## Description 
+Project Description
 
-Hyperspectral image classification.
+AlbedoMamba is an advanced deep learning framework designed for hyperspectral image (HSI) classification. It integrates albedo recovery guidance with a Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba architecture to improve spatial and spectral feature learning.
 
+Key Features:
+- Albedo-Guided Feature Learning: Utilizes albedo recovery to enhance spatial feature representation.
+- Spatial-Spectral Feature Extraction: Effectively captures spatial and spectral dependencies in hyperspectral data.
+- Context-Aware Learning: Exploits contextual information to improve feature discrimination.
+- Dynamic Cross-Gating: Adaptively combines spatial and spectral features for improved classification.
+- Mamba Architecture: Leverages state-space modeling for efficient long-range dependency learning.
+- Hyperspectral Classification: Evaluates performance on benchmark HSI datasets.
 ## Files
 | File | Purpose |
 |---|---|
