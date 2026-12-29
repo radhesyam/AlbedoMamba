@@ -82,7 +82,7 @@ einops
 tqdm
 
 ## Methodology
-
+The proposed AlbedoMamba methodology uses an albedo recovery mechanism to enhance spatial information from hyperspectral images, followed by a context-aware dynamic cross-gated spatial-spectral Mamba network to extract and integrate spectral and spatial features. The cross-gating mechanism enables effective interaction between spatial and spectral representations, while the Mamba architecture captures long-range dependencies with computational efficiency. The learned features are then used for hyperspectral image classification to improve classification accuracy and feature representation.
 ![AlbedoMamba Architecture](architecture.png)
 ## Citation for Albedo recovery module
 Kun Zhan, Haibo Wang, Yuange Xie, et al. "Albedo recovery for hyperspectral image classification," Journal of Electronic Imaging 26(4), 043010 (26 Jul 2017) https://doi.org/10.1117/1.JEI.26.4.043010
