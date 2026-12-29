@@ -1,4 +1,4 @@
-# Name of the project AlbedoMamba: Albedo Recovery Guided Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba for Hyperspectral Remote Sensing Image Classification
+# AlbedoMamba: Albedo Recovery Guided Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba for Hyperspectral Remote Sensing Image Classification
 # Context-Aware Dynamic Cross-Gated Spatial-Spectral Mamba
 ## Description 
 Project Description
@@ -12,7 +12,13 @@ Key Features:
 - Dynamic Cross-Gating: Adaptively combines spatial and spectral features for improved classification.
 - Mamba Architecture: Leverages state-space modeling for efficient long-range dependency learning.
 - Hyperspectral Classification: Evaluates performance on benchmark HSI datasets.
-## Files
+
+## Dataset Information
+Place these beside the notebook, or edit the paths and keys in section 1:
+- `Indian_pines_corrected.mat` (key `indian_pines_corrected`, H × W × Bands)
+- `Indian_pines_gt.mat` (key `indian_pines_gt`, H × W, 0 = unlabeled)
+
+## Code Information 
 | File | Purpose |
 |---|---|
 | `cross_gated_ss_mamba.ipynb` | Data loading, model, training, evaluation |
@@ -25,11 +31,18 @@ pip install numpy scipy torch scikit-learn matplotlib jupyter
 pip install mamba-ssm causal-conv1d
 ```
 Without `mamba_ssm`, the notebook uses a plain PyTorch Mamba-style block (much slower).
-
-## Dataset Information
-Place these beside the notebook, or edit the paths and keys in section 1:
-- `Indian_pines_corrected.mat` (key `indian_pines_corrected`, H × W × Bands)
-- `Indian_pines_gt.mat` (key `indian_pines_gt`, H × W, 0 = unlabeled)
+## Requirements
+Python >= 3.8
+numpy
+scipy
+scikit-learn
+matplotlib
+torch
+torchvision
+h5py
+spectral
+einops
+tqdm
 ## Usage Instructions
 To use the proposed AlbedoMamba framework, first clone or download this GitHub repository and install the required Python dependencies using pip install -r requirements.txt. Download the required hyperspectral datasets (Indian Pines, Pavia University, or Salinas) and place the dataset files in the specified data directory. Open cross_gated_ss_mamba.ipynb using Jupyter Notebook or JupyterLab, configure the dataset paths and training parameters as required, and execute all cells sequentially. The notebook performs data preprocessing, albedo recovery, spectral-spatial feature extraction, Mamba-based feature learning, cross-gated feature fusion, model training, and classification. Finally, evaluate the classification performance using Overall Accuracy (OA), Average Accuracy (AA), and Kappa coefficient, and visualize the generated classification maps. 
 ## Run
